@@ -100,8 +100,10 @@ var link_about = document.getElementById('link-about');
       var callbackTime = 750,
          callbackFn = function () {
             classie.remove(pages[currentPage], 'page--current');
-            currentPage = indexPage;
-            classie.add(pages[indexPage], 'page--current');
+             currentPage = indexPage;
+             classie.add(pages[indexPage], 'page--current');
+             pages[indexPage].scrollTop = 0;
+             document.body.classList.toggle('home-page', indexPage === 0);
 
          };
 
@@ -119,12 +121,12 @@ var link_about = document.getElementById('link-about');
    links_portfolio.forEach(function (link_portfolio) {
       link_portfolio.addEventListener('click', function (event) {
          event.preventDefault();
-         indexPage = 2;
+          indexPage = pages.findIndex(function (page) { return page.id === 'portfolio'; });
          reveal('top');
          document.body.classList.remove('home-page');
          [desktop_nav, mobile_nav].forEach(function (nav) {
             Array.from(nav.children).forEach(function (item, index) {
-               item.classList.toggle('active', index === 2);
+                item.classList.toggle('active', index === indexPage);
             });
          });
       });

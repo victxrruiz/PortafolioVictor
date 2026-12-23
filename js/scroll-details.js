@@ -29,7 +29,7 @@
   function initializeCurrentPage() {
     if (reducedMotion.matches) return;
     var page = document.querySelector('.pages > .page--current');
-    if (!page || page.id !== 'about' || initialized.has(page)) return;
+    if (!page || ['about', 'trayectoria'].indexOf(page.id) === -1 || initialized.has(page)) return;
     var elements = Array.from(page.querySelectorAll(selector));
 
     try {
