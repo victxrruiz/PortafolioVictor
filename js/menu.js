@@ -117,11 +117,14 @@ var link_about = document.getElementById('link-about');
 
    var indexPage = 0;
 
-   var links_portfolio = document.querySelectorAll('#link-portfolio, [data-open-portfolio]');
-   links_portfolio.forEach(function (link_portfolio) {
-      link_portfolio.addEventListener('click', function (event) {
+   var section_links = document.querySelectorAll('#link-portfolio, [data-open-portfolio], [data-open-career]');
+   section_links.forEach(function (link) {
+      link.addEventListener('click', function (event) {
          event.preventDefault();
-          indexPage = pages.findIndex(function (page) { return page.id === 'portfolio'; });
+          var target = link.getAttribute('href').slice(1);
+          var targetIndex = pages.findIndex(function (page) { return page.id === target; });
+          if (targetIndex === -1) return;
+          indexPage = targetIndex;
          reveal('top');
          document.body.classList.remove('home-page');
          [desktop_nav, mobile_nav].forEach(function (nav) {
