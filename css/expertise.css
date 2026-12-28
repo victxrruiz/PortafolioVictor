@@ -46,6 +46,58 @@
   padding-bottom: 48px;
 }
 
+.about-actions.about-actions-triplet {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 860px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.about-actions-triplet .button {
+  width: 100%;
+  min-width: 0;
+  padding-left: 22px;
+  padding-right: 62px;
+  font-size: 14px;
+}
+
+.education-status {
+  text-transform: none;
+}
+
+#about .about-list .value {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .about-actions.about-actions-triplet {
+    gap: 8px;
+  }
+
+  .about-actions-triplet .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 84px;
+    height: 100%;
+    padding: 38px 6px 10px;
+    border-radius: 24px;
+    font-size: clamp(10px, 2.8vw, 12px);
+    white-space: normal;
+  }
+
+  .about-actions-triplet .button-icon {
+    width: 26px;
+    height: 26px;
+    top: 7px;
+    right: calc(50% - 13px);
+    bottom: auto;
+    font-size: 13px;
+  }
+}
+
 @media (max-width: 991px) {
   .about-actions-bottom {
     padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px));
@@ -109,7 +161,7 @@
   font-family: 'Poppins', sans-serif;
   font-size: 16px;
   font-weight: 600;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .expertise-table th .fa {
@@ -127,6 +179,7 @@
 }
 
 .expertise-tags li {
+  max-width: 100%;
   padding: 6px 12px;
   border: 1px solid #ffffff12;
   border-radius: 8px;
